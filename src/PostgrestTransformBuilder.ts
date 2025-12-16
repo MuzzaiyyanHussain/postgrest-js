@@ -196,12 +196,12 @@ export default class PostgrestTransformBuilder<
     this.signal = signal
     return this
   }
-
   /**
    * Return `data` as a single object instead of an array of objects.
    *
-   * Query result must be one row (e.g. using `.limit(1)`), otherwise this
-   * returns an error.
+   * Expects exactly one row.
+   * - If the query returns one row, `data` is the row (non-null).
+   * - If the query returns zero or multiple rows, this returns an error.
    */
   single<ResultOne = Result extends (infer ResultOne)[] ? ResultOne : never>(): PostgrestBuilder<
     ClientOptions,
